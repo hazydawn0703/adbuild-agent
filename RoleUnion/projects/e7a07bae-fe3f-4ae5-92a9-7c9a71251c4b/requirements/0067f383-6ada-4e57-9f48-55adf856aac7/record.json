@@ -41,8 +41,9 @@
     }
   ],
   "work": {
-    "id": "fd254e34-01bb-4bda-9603-22bf18b842a4",
-    "status": "done"
+    "id": "cde610eb-c913-45e4-82b5-8bd40990a41d",
+    "status": "blocked",
+    "error": "请先补齐影响范围和发生频率。"
   },
   "analysis": {
     "id": "f839f22f-3201-4d5c-9ace-f397ed6cfe56",
