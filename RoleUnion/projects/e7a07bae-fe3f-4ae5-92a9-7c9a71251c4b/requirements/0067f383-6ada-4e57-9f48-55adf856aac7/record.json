@@ -70,9 +70,8 @@
     }
   ],
   "work": {
-    "id": "547779a6-3a81-4e7a-97da-8b250cedd26a",
-    "status": "failed",
-    "error": "模型暂时无法完成分析，请重试。"
+    "id": "d7a2d01c-c9d7-4cb2-9b77-00f5a611a83c",
+    "status": "queued"
   },
   "analysis": {
     "id": "f839f22f-3201-4d5c-9ace-f397ed6cfe56",
