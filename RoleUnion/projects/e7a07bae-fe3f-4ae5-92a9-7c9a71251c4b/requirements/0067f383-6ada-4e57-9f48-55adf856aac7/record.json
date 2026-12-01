@@ -41,9 +41,8 @@
     }
   ],
   "work": {
-    "id": "cde610eb-c913-45e4-82b5-8bd40990a41d",
-    "status": "blocked",
-    "error": "请先补齐影响范围和发生频率。"
+    "id": "5cd16605-d448-4a3f-a304-be029831feb5",
+    "status": "queued"
   },
   "analysis": {
     "id": "f839f22f-3201-4d5c-9ace-f397ed6cfe56",
@@ -212,8 +211,24 @@
       }
     ]
   },
-  "assessment": null,
-  "blocked": true,
-  "priorityScore": null,
+  "assessment": {
+    "impact": {
+      "level": "team",
+      "description": "两条需求都按单个团队、每周使用补齐",
+      "quote": "两条需求都按单个团队、每周使用补齐"
+    },
+    "frequency": {
+      "level": "weekly",
+      "description": "两条需求都按单个团队、每周使用补齐",
+      "quote": "两条需求都按单个团队、每周使用补齐"
+    }
+  },
+  "assessmentConfirmation": {
+    "source": "2026-12-01，本次 Codex 对话中项目负责人明确确认，适用于两条需求。",
+    "by": "177499345",
+    "at": "2026-12-01T03:39:22.543Z"
+  },
+  "blocked": false,
+  "priorityScore": 24,
   "implementationStatus": "待评审"
 }
