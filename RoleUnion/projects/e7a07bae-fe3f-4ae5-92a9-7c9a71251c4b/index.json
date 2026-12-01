@@ -35,6 +35,16 @@
           "path": "prds/19bf2853-a704-4fc0-af42-923c298c6e67/versions/5b8c2a30-8af0-4e9a-8776-1db06c4a1d5c.md"
         }
       ]
+    },
+    {
+      "id": "623c9099-9f25-463d-b214-5674c83ad6f8",
+      "record": "prds/623c9099-9f25-463d-b214-5674c83ad6f8/record.json",
+      "versions": [
+        {
+          "id": "26df82cc-b922-4111-a9fb-be88a1883d22",
+          "path": "prds/623c9099-9f25-463d-b214-5674c83ad6f8/versions/26df82cc-b922-4111-a9fb-be88a1883d22.md"
+        }
+      ]
     }
   ],
   "requirements": [
@@ -61,7 +71,9 @@
         "265590f8-a1ea-44d2-bc53-2eed1b27f091",
         "1b78e466-ee8a-4cfe-b263-ca6c78276564"
       ],
-      "drafts": []
+      "drafts": [
+        "623c9099-9f25-463d-b214-5674c83ad6f8"
+      ]
     },
     {
       "id": "5e64d84e-cc0b-4075-bbe9-665e33fa3d0a",
@@ -87,7 +99,8 @@
         "b6fe0210-33c6-4f7d-a4bb-e2996b69eb27"
       ],
       "drafts": [
-        "19bf2853-a704-4fc0-af42-923c298c6e67"
+        "19bf2853-a704-4fc0-af42-923c298c6e67",
+        "623c9099-9f25-463d-b214-5674c83ad6f8"
       ]
     }
   ]
