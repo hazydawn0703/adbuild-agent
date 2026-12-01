@@ -1,0 +1,218 @@
+{
+  "problem": "投放复盘时，查找以前归档的搭建任务需要翻很久，速度慢。",
+  "context": "用户是当前项目的只读成员，通常只记得任务名称里的一两个词（如「双十一」），且只针对当前项目的归档任务。",
+  "outcome": "在已归档列表输入名称片段即可筛选出对应任务，点开可查看原有资料而无需恢复任务；无匹配时给出提示，清空关键词后回到完整归档列表。",
+  "quotes": [
+    "我做投放复盘时，经常要翻很久才能找到以前归档的那次搭建任务。",
+    "我通常只记得任务名称里的一两个词，比如「双十一」。作为当前项目的只读成员，我想在已归档列表输入名称片段就能筛出任务，点开查看原有资料，不用恢复任务。只查当前项目的归档任务；没匹配时告诉我，清空关键词后能回到完整归档列表。"
+  ],
+  "id": "0067f383-6ada-4e57-9f48-55adf856aac7",
+  "conversationId": "5b6f8de9-65fc-4027-aa71-df8ba04c1caf",
+  "submittedAt": "2026-11-24T05:34:14.189Z",
+  "decisions": [
+    {
+      "verdict": "review",
+      "reason": "方案明确支持只读成员查看归档任务，并说明归档会保留任务及关联资料、可在已归档列表查阅，这与“点开查看原有资料而无需恢复任务”一致。但方案没有提到按任务名称片段筛选归档任务，也没有约定无匹配提示和清空关键词后恢复完整列表的交互，这属于新增的检索能力，现有方案未给出明确支持。因此需要进一步评审。",
+      "evidence": [
+        {
+          "index": 0,
+          "quote": "可写成员可归档、恢复搭建任务；只读成员可查看。归档保留任务及关联资料，在已归档列表查阅，服务端禁止修改、上传、确认和执行关联草稿，恢复后继续处理。"
+        }
+      ],
+      "id": "4934e2d3-0668-42f9-82a2-25706b9f0306",
+      "planId": "84d3e35c-49ac-4e0c-9196-9c83afb5476d",
+      "by": "model",
+      "at": "2026-11-24T05:34:17.541Z"
+    },
+    {
+      "verdict": "accepted",
+      "reason": "本次验收裁定符合规划。README 已明确支持成员在已归档列表查阅任务及关联资料。按名称片段筛选是完成同一查阅目标的交互改进，限于当前项目和已有读取权限，无需恢复或修改任务。",
+      "evidence": [
+        {
+          "index": 0,
+          "quote": "可写成员可归档、恢复搭建任务；只读成员可查看。归档保留任务及关联资料，在已归档列表查阅，服务端禁止修改、上传、确认和执行关联草稿，恢复后继续处理。"
+        }
+      ],
+      "id": "f5c0564b-2665-48f8-9646-62c505eea938",
+      "planId": "84d3e35c-49ac-4e0c-9196-9c83afb5476d",
+      "by": "177499345",
+      "at": "2026-11-24T05:34:42.658Z",
+      "priorDecisionId": "4934e2d3-0668-42f9-82a2-25706b9f0306"
+    }
+  ],
+  "work": {
+    "id": "fd254e34-01bb-4bda-9603-22bf18b842a4",
+    "status": "done"
+  },
+  "analysis": {
+    "id": "f839f22f-3201-4d5c-9ace-f397ed6cfe56",
+    "sha": "b413722ded9222ffed28e5c2ccf0b260ad5331a0",
+    "decisionId": "f5c0564b-2665-48f8-9646-62c505eea938",
+    "at": "2026-11-24T05:36:15.428Z",
+    "summary": "当前归档弹窗能按当前项目加载归档任务，并对 viewer 禁用恢复、允许查看；但没有名称筛选输入、过滤逻辑或无匹配提示。建议在现有已归档任务列表上增加客户端名称片段筛选和空结果提示；项目范围与只读查看入口已满足，真实查看详情与后端 workspace 契约需验证。",
+    "coverage": {
+      "sourcePaths": 196,
+      "pathsOffered": 196,
+      "filesRead": 12,
+      "inventoryTruncated": false,
+      "excerptsTruncated": true
+    },
+    "files": [
+      "frontend/app/ArchivedTasksDialog.tsx",
+      "frontend/tests/archived-tasks.spec.ts",
+      "frontend/app/page.tsx",
+      "frontend/lib/api.ts",
+      "frontend/lib/types.ts",
+      "backend/app/main.py",
+      "frontend/UI_DESIGN.md",
+      "frontend/app/Modal.tsx",
+      "frontend/app/modal.css",
+      "frontend/app/style.css",
+      "frontend/tests/workspace-ui.spec.ts",
+      "frontend/tests/modal-standard.spec.ts"
+    ],
+    "parts": [
+      {
+        "title": "在已归档任务弹窗增加名称片段筛选",
+        "goal": "让只读成员在当前项目的已归档列表中输入名称片段即可筛出任务，并在无匹配时看到提示，清空后恢复完整列表。",
+        "current": "弹窗只维护 tasks/loading/busy/error/target，没有关键词状态；归档列表直接渲染 tasks.map，没有搜索框或过滤逻辑，也没有“无匹配”分支；仅当 tasks 为空时显示“暂无已归档搭建任务。”",
+        "change": "在弹窗内增加受控关键词输入框和 keyword 状态；对已按 archived_at 过滤的 tasks 再做 name 子串匹配（建议 trim 后不区分大小写），列表渲染过滤结果；当 tasks 非空而过滤结果为空时显示“没有匹配…的已归档任务”类提示；关键词为空时渲染完整 tasks。",
+        "reason": "当前实现缺少用户需要的筛选入口和反馈，导致仍需在完整归档列表里人工查找；该改动直接对应“输入名称片段筛选/无匹配提示/清空恢复”的结果。",
+        "kind": "change",
+        "references": [
+          {
+            "path": "frontend/app/ArchivedTasksDialog.tsx",
+            "start": 10,
+            "end": 15,
+            "excerpt": " const [tasks,setTasks]=useState<ArchivedTask[]>([]),[loading,setLoading]=useState(true),[busy,setBusy]=useState(false),[error,setError]=useState(''),[target,setTarget]=useState<ArchivedTask|null>(null);\n const reload=useCallback(async()=>{const w=await api(`/projects/${project.id}/workspace`,token);setTasks(w.tasks.map((t:{data:ArchivedTask})=>t.data).filter((t:ArchivedTask)=>t.archived_at));},[project.id,token]);\n useEffect(()=>{let active=true;api(`/projects/${project.id}/workspace`,token).then(w=>{if(active)setTasks(w.tasks.map((t:{data:ArchivedTask})=>t.data).filter((t:ArchivedTask)=>t.archived_at))}).catch(e=>{if(active)setError(e.message)}).finally(()=>{if(active)setLoading(false)});return()=>{active=false}},[project.id,token]);\n async function view(id:string){setBusy(true);setError('');try{await onView(id);onClose()}catch(e){setError(e instanceof Error?e.message:'读取任务失败')}finally{setBusy(false)}}\n async function restore(){if(!target)return;setBusy(true);setError('');try{await api(`/tasks/${target.id}/archive`,token,{method:'POST',body:JSON.stringify({expected_version:target.version,archived:false})});await reload();await onRestored();setTarget(null)}catch(e){setError(e instanceof Error?e.message:'恢复失败')}finally{setBusy(false)}}\n return <Modal title=\"已归档搭建任务\" className=\"policy-modal\" busy={busy} error={target?'':error} onClose={onClose}>",
+            "url": "https://github.com/hazydawn0703/adbuild-agent/blob/b413722ded9222ffed28e5c2ccf0b260ad5331a0/frontend/app/ArchivedTasksDialog.tsx#L10-L15"
+          }
+        ],
+        "id": "159c5bb5-3bdf-405d-9cc6-cb29d5842692",
+        "suggestedMerge": null
+      },
+      {
+        "title": "归档列表已限定当前项目",
+        "goal": "确认筛选只作用于当前项目的归档任务，不混入其他项目。",
+        "current": "弹窗通过 `/projects/${project.id}/workspace` 拉取工作区，随后只保留 archived_at 的任务；测试分别打开当前项目和其他项目，验证当前项目空态、其他项目显示归档任务且选中项目不变。",
+        "change": "无需修改；后续新增筛选应基于这份已按 project.id 和 archived_at 过滤后的 tasks。",
+        "reason": "项目范围已由现有请求路径和过滤条件保证，满足“只查当前项目归档任务”。",
+        "kind": "satisfied",
+        "references": [
+          {
+            "path": "frontend/app/ArchivedTasksDialog.tsx",
+            "start": 10,
+            "end": 11,
+            "excerpt": " const [tasks,setTasks]=useState<ArchivedTask[]>([]),[loading,setLoading]=useState(true),[busy,setBusy]=useState(false),[error,setError]=useState(''),[target,setTarget]=useState<ArchivedTask|null>(null);\n const reload=useCallback(async()=>{const w=await api(`/projects/${project.id}/workspace`,token);setTasks(w.tasks.map((t:{data:ArchivedTask})=>t.data).filter((t:ArchivedTask)=>t.archived_at));},[project.id,token]);",
+            "url": "https://github.com/hazydawn0703/adbuild-agent/blob/b413722ded9222ffed28e5c2ccf0b260ad5331a0/frontend/app/ArchivedTasksDialog.tsx#L10-L11"
+          },
+          {
+            "path": "frontend/tests/archived-tasks.spec.ts",
+            "start": 19,
+            "end": 23,
+            "excerpt": " await page.getByRole('button',{name:'当前项目的项目菜单'}).click();await page.getByRole('button',{name:'已归档搭建任务',exact:true}).click();\n const dialog=page.getByRole('dialog',{name:'已归档搭建任务',exact:true});\n await expect(dialog).toContainText('暂无已归档搭建任务');await page.keyboard.press('Escape');\n await page.getByRole('button',{name:'其他项目的项目菜单'}).click();await page.getByRole('button',{name:'已归档搭建任务',exact:true}).click();\n await expect(dialog).toContainText(archived.name);await expect(page.locator('.project.selected')).toHaveText('当前项目');",
+            "url": "https://github.com/hazydawn0703/adbuild-agent/blob/b413722ded9222ffed28e5c2ccf0b260ad5331a0/frontend/tests/archived-tasks.spec.ts#L19-L23"
+          }
+        ],
+        "id": "87ba27a8-450d-4d34-b8ad-92bc2a41e757",
+        "suggestedMerge": null
+      },
+      {
+        "title": "只读成员可查看且恢复入口被禁用",
+        "goal": "确认 viewer 能在归档列表中打开任务，而不会被要求先恢复任务。",
+        "current": "查看按钮调用 onView 后关闭弹窗；恢复按钮在 project.role==='viewer' 时 disabled。测试以 viewer 项目打开归档任务，断言恢复按钮禁用，点击查看后任务被选中且没有任何写请求。",
+        "change": "无需修改；新增筛选不得改变查看按钮行为或解除 viewer 的恢复禁用。",
+        "reason": "现有实现已满足“点开查看、不用恢复任务”的交互前提。",
+        "kind": "satisfied",
+        "references": [
+          {
+            "path": "frontend/app/ArchivedTasksDialog.tsx",
+            "start": 12,
+            "end": 12,
+            "excerpt": " useEffect(()=>{let active=true;api(`/projects/${project.id}/workspace`,token).then(w=>{if(active)setTasks(w.tasks.map((t:{data:ArchivedTask})=>t.data).filter((t:ArchivedTask)=>t.archived_at))}).catch(e=>{if(active)setError(e.message)}).finally(()=>{if(active)setLoading(false)});return()=>{active=false}},[project.id,token]);",
+            "url": "https://github.com/hazydawn0703/adbuild-agent/blob/b413722ded9222ffed28e5c2ccf0b260ad5331a0/frontend/app/ArchivedTasksDialog.tsx#L12-L12"
+          },
+          {
+            "path": "frontend/app/ArchivedTasksDialog.tsx",
+            "start": 15,
+            "end": 15,
+            "excerpt": " return <Modal title=\"已归档搭建任务\" className=\"policy-modal\" busy={busy} error={target?'':error} onClose={onClose}>",
+            "url": "https://github.com/hazydawn0703/adbuild-agent/blob/b413722ded9222ffed28e5c2ccf0b260ad5331a0/frontend/app/ArchivedTasksDialog.tsx#L15-L15"
+          },
+          {
+            "path": "frontend/tests/archived-tasks.spec.ts",
+            "start": 24,
+            "end": 24,
+            "excerpt": " await expect(dialog.getByRole('button',{name:'恢复任务',exact:true})).toBeDisabled();",
+            "url": "https://github.com/hazydawn0703/adbuild-agent/blob/b413722ded9222ffed28e5c2ccf0b260ad5331a0/frontend/tests/archived-tasks.spec.ts#L24-L24"
+          },
+          {
+            "path": "frontend/tests/archived-tasks.spec.ts",
+            "start": 31,
+            "end": 34,
+            "excerpt": " await dialog.getByRole('button',{name:'查看任务'}).click();\n await expect(dialog).toBeHidden();await expect(page.locator('.project.selected')).toHaveText('其他项目');\n await expect(page.getByLabel('选择搭建任务')).toHaveValue('archived');await expect(page.getByRole('button',{name:'重命名搭建任务'})).toBeDisabled();\n expect(writes).toEqual([]);",
+            "url": "https://github.com/hazydawn0703/adbuild-agent/blob/b413722ded9222ffed28e5c2ccf0b260ad5331a0/frontend/tests/archived-tasks.spec.ts#L31-L34"
+          }
+        ],
+        "id": "c5ce28b3-f349-4dee-8b1c-2608a1a64e5b",
+        "suggestedMerge": null
+      },
+      {
+        "title": "确认查看归档任务时真正以只读方式加载原有资料",
+        "goal": "验证 onView 打开的是归档任务的原有资料，且不会恢复任务或产生写操作。",
+        "current": "弹窗只负责调用 onView(id) 并关闭；onView 的具体实现不在提供的 page.tsx 片段中，测试使用路由模拟并断言无写请求、重命名按钮禁用，但这不能替代对真实处理逻辑的检查。",
+        "change": "补充检查/测试 onView 对应的真实任务加载路径：应读取 archived 任务详情、保持只读状态，不调用恢复接口，不改变归档标记。",
+        "reason": "用户核心诉求是“查看原有资料而无需恢复”，现有片段只能证明按钮调用和测试桩行为，不能证明真实详情加载。",
+        "kind": "verify",
+        "references": [
+          {
+            "path": "frontend/app/ArchivedTasksDialog.tsx",
+            "start": 12,
+            "end": 12,
+            "excerpt": " useEffect(()=>{let active=true;api(`/projects/${project.id}/workspace`,token).then(w=>{if(active)setTasks(w.tasks.map((t:{data:ArchivedTask})=>t.data).filter((t:ArchivedTask)=>t.archived_at))}).catch(e=>{if(active)setError(e.message)}).finally(()=>{if(active)setLoading(false)});return()=>{active=false}},[project.id,token]);",
+            "url": "https://github.com/hazydawn0703/adbuild-agent/blob/b413722ded9222ffed28e5c2ccf0b260ad5331a0/frontend/app/ArchivedTasksDialog.tsx#L12-L12"
+          },
+          {
+            "path": "frontend/tests/archived-tasks.spec.ts",
+            "start": 31,
+            "end": 34,
+            "excerpt": " await dialog.getByRole('button',{name:'查看任务'}).click();\n await expect(dialog).toBeHidden();await expect(page.locator('.project.selected')).toHaveText('其他项目');\n await expect(page.getByLabel('选择搭建任务')).toHaveValue('archived');await expect(page.getByRole('button',{name:'重命名搭建任务'})).toBeDisabled();\n expect(writes).toEqual([]);",
+            "url": "https://github.com/hazydawn0703/adbuild-agent/blob/b413722ded9222ffed28e5c2ccf0b260ad5331a0/frontend/tests/archived-tasks.spec.ts#L31-L34"
+          }
+        ],
+        "id": "76290350-f7de-48c5-b688-6f18f01dede6",
+        "suggestedMerge": null
+      },
+      {
+        "title": "确认工作区接口返回当前项目的归档任务名称",
+        "goal": "验证筛选依赖的数据源确实包含当前项目已归档任务的 name 和 archived_at。",
+        "current": "前端依赖 `/projects/{id}/workspace` 返回 tasks，并从中读取 data.name/archived_at；提供的 backend/main.py 片段未包含该接口实现，测试通过 mock 返回 tasks。",
+        "change": "核对后端 workspace 路由：按项目权限返回当前项目任务，包含已归档任务的 name、archived_at，且不泄露其他项目任务；必要时补充接口测试。",
+        "reason": "筛选功能必须建立在真实接口契约上；现有证据只有前端调用和测试桩，接口行为仍需验证。",
+        "kind": "verify",
+        "references": [
+          {
+            "path": "frontend/app/ArchivedTasksDialog.tsx",
+            "start": 10,
+            "end": 11,
+            "excerpt": " const [tasks,setTasks]=useState<ArchivedTask[]>([]),[loading,setLoading]=useState(true),[busy,setBusy]=useState(false),[error,setError]=useState(''),[target,setTarget]=useState<ArchivedTask|null>(null);\n const reload=useCallback(async()=>{const w=await api(`/projects/${project.id}/workspace`,token);setTasks(w.tasks.map((t:{data:ArchivedTask})=>t.data).filter((t:ArchivedTask)=>t.archived_at));},[project.id,token]);",
+            "url": "https://github.com/hazydawn0703/adbuild-agent/blob/b413722ded9222ffed28e5c2ccf0b260ad5331a0/frontend/app/ArchivedTasksDialog.tsx#L10-L11"
+          },
+          {
+            "path": "frontend/tests/archived-tasks.spec.ts",
+            "start": 10,
+            "end": 15,
+            "excerpt": " await page.route('**/apps/adbuild-agent/api/**',async route=>{\n  const path=new URL(route.request().url()).pathname.split('/api')[1];\n  if(route.request().method()!=='GET')writes.push(path);\n  const project=path.includes('/projects/other/')?projects[1]:projects[0];\n  const tasks=project.id==='other'?[archived]:[active];\n  await route.fulfill({json:path==='/config'?{configured:true}:path==='/projects'?projects:path.endsWith('/workspace')?{project,tasks:tasks.map(t=>({id:t.id,data:t})),drafts:[],files:[],runs:[],messages:[]}:path==='/tasks/archived'?{task:archived,draft:null}:path==='/tasks/active'?{task:active,draft:null}:{status:'disconnected',verified:false}});",
+            "url": "https://github.com/hazydawn0703/adbuild-agent/blob/b413722ded9222ffed28e5c2ccf0b260ad5331a0/frontend/tests/archived-tasks.spec.ts#L10-L15"
+          }
+        ],
+        "id": "17a1977c-9a2c-47de-bfc8-0da9498173ab",
+        "suggestedMerge": null
+      }
+    ]
+  },
+  "assessment": null,
+  "blocked": true,
+  "priorityScore": null,
+  "implementationStatus": "待评审"
+}

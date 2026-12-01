@@ -1,0 +1,89 @@
+{
+  "projectId": "e7a07bae-fe3f-4ae5-92a9-7c9a71251c4b",
+  "repository": "hazydawn0703/adbuild-agent",
+  "codeSha": "b413722ded9222ffed28e5c2ccf0b260ad5331a0",
+  "currentPlanId": "becd87fe-bde7-4d45-b245-699bc59ee053",
+  "plans": [
+    {
+      "id": "73ad471d-f1c8-4651-bcb2-df568a807465",
+      "path": "plans/73ad471d-f1c8-4651-bcb2-df568a807465/plan.md",
+      "sources": "plans/73ad471d-f1c8-4651-bcb2-df568a807465/sources.json"
+    },
+    {
+      "id": "84d3e35c-49ac-4e0c-9196-9c83afb5476d",
+      "path": "plans/84d3e35c-49ac-4e0c-9196-9c83afb5476d/plan.md",
+      "sources": "plans/84d3e35c-49ac-4e0c-9196-9c83afb5476d/sources.json"
+    },
+    {
+      "id": "becd87fe-bde7-4d45-b245-699bc59ee053",
+      "path": "plans/becd87fe-bde7-4d45-b245-699bc59ee053/plan.md",
+      "sources": "plans/becd87fe-bde7-4d45-b245-699bc59ee053/sources.json"
+    }
+  ],
+  "prds": [
+    {
+      "id": "f0957f18-96dd-4061-a54e-19d2c83efc46",
+      "record": "prds/f0957f18-96dd-4061-a54e-19d2c83efc46/record.json",
+      "versions": [
+        {
+          "id": "ccefdc48-760a-4898-9f4e-6b1d335694c3",
+          "path": "prds/f0957f18-96dd-4061-a54e-19d2c83efc46/versions/ccefdc48-760a-4898-9f4e-6b1d335694c3.md"
+        }
+      ]
+    },
+    {
+      "id": "19bf2853-a704-4fc0-af42-923c298c6e67",
+      "record": "prds/19bf2853-a704-4fc0-af42-923c298c6e67/record.json",
+      "versions": [
+        {
+          "id": "5b8c2a30-8af0-4e9a-8776-1db06c4a1d5c",
+          "path": "prds/19bf2853-a704-4fc0-af42-923c298c6e67/versions/5b8c2a30-8af0-4e9a-8776-1db06c4a1d5c.md"
+        }
+      ]
+    },
+    {
+      "id": "0108921d-1ca8-41db-908d-a9ae931237ba",
+      "record": "prds/0108921d-1ca8-41db-908d-a9ae931237ba/record.json",
+      "versions": [
+        {
+          "id": "674951d2-465b-48bd-a844-9906e32cb268",
+          "path": "prds/0108921d-1ca8-41db-908d-a9ae931237ba/versions/674951d2-465b-48bd-a844-9906e32cb268.md"
+        }
+      ]
+    }
+  ],
+  "requirements": [
+    {
+      "id": "0067f383-6ada-4e57-9f48-55adf856aac7",
+      "problem": "投放复盘时，查找以前归档的搭建任务需要翻很久，速度慢。",
+      "assessment": null,
+      "path": "requirements/0067f383-6ada-4e57-9f48-55adf856aac7/requirement.md",
+      "record": "requirements/0067f383-6ada-4e57-9f48-55adf856aac7/record.json",
+      "priorityScore": null,
+      "status": "待评审",
+      "candidates": [
+        "2aafed9a-a5f5-4825-ba0a-eb0c1b3236af"
+      ],
+      "drafts": [
+        "f0957f18-96dd-4061-a54e-19d2c83efc46",
+        "0108921d-1ca8-41db-908d-a9ae931237ba"
+      ]
+    },
+    {
+      "id": "5e64d84e-cc0b-4075-bbe9-665e33fa3d0a",
+      "problem": "复盘投放时需要翻很久才能找到之前收起来的某次搭建，只能靠记忆中的任务名关键词定位。",
+      "assessment": null,
+      "path": "requirements/5e64d84e-cc0b-4075-bbe9-665e33fa3d0a/requirement.md",
+      "record": "requirements/5e64d84e-cc0b-4075-bbe9-665e33fa3d0a/record.json",
+      "priorityScore": null,
+      "status": "待评审",
+      "candidates": [
+        "2aafed9a-a5f5-4825-ba0a-eb0c1b3236af"
+      ],
+      "drafts": [
+        "19bf2853-a704-4fc0-af42-923c298c6e67",
+        "0108921d-1ca8-41db-908d-a9ae931237ba"
+      ]
+    }
+  ]
+}
