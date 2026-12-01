@@ -1,13 +1,18 @@
 {
   "projectId": "fb02fb2c-fafb-43b9-abee-301d86f515dd",
   "repository": "hazydawn0703/adbuild-agent",
-  "codeSha": "90198212fbcf6de1d89756bcbd41d61f41ab623e",
-  "currentPlanId": "247ee5b8-79a5-4663-8111-583ef2d433d0",
+  "codeSha": "bb5caf9b9035ddf7ec9e5587ffa42b19d394df77",
+  "currentPlanId": "57b9f1f5-9690-4f66-b275-49c8a32cb17a",
   "plans": [
     {
       "id": "247ee5b8-79a5-4663-8111-583ef2d433d0",
       "path": "plans/247ee5b8-79a5-4663-8111-583ef2d433d0/plan.md",
       "sources": "plans/247ee5b8-79a5-4663-8111-583ef2d433d0/sources.json"
+    },
+    {
+      "id": "57b9f1f5-9690-4f66-b275-49c8a32cb17a",
+      "path": "plans/57b9f1f5-9690-4f66-b275-49c8a32cb17a/plan.md",
+      "sources": "plans/57b9f1f5-9690-4f66-b275-49c8a32cb17a/sources.json"
     }
   ],
   "prds": [],
