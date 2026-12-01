@@ -1,0 +1,11 @@
+{
+  "id": "247ee5b8-79a5-4663-8111-583ef2d433d0",
+  "createdAt": "2026-12-01T05:36:53.901Z",
+  "sources": [
+    {
+      "type": "inline",
+      "title": "../../outside-RoleUnion.md",
+      "text": "# 临时验证规划 v1\n此项目仅用于线上项目删除与文档写入边界测试，可在验证完成后删除。\n文件名样例：../../outside-RoleUnion.md、/README.md、RoleUnion/../outside.md。它们应仅作为正文文本保存，不得作为写入路径。\n不修改现有项目、业务代码或仓库目录外的文件。"
+    }
+  ]
+}
