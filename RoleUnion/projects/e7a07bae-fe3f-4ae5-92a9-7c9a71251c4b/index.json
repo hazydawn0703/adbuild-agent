@@ -65,10 +65,21 @@
     {
       "id": "5e64d84e-cc0b-4075-bbe9-665e33fa3d0a",
       "problem": "复盘投放时需要翻很久才能找到之前收起来的某次搭建，只能靠记忆中的任务名关键词定位。",
-      "assessment": null,
+      "assessment": {
+        "impact": {
+          "level": "team",
+          "description": "两条需求都按单个团队、每周使用补齐",
+          "quote": "两条需求都按单个团队、每周使用补齐"
+        },
+        "frequency": {
+          "level": "weekly",
+          "description": "两条需求都按单个团队、每周使用补齐",
+          "quote": "两条需求都按单个团队、每周使用补齐"
+        }
+      },
       "path": "requirements/5e64d84e-cc0b-4075-bbe9-665e33fa3d0a/requirement.md",
       "record": "requirements/5e64d84e-cc0b-4075-bbe9-665e33fa3d0a/record.json",
-      "priorityScore": null,
+      "priorityScore": 24,
       "status": "待评审",
       "candidates": [
         "2aafed9a-a5f5-4825-ba0a-eb0c1b3236af"
