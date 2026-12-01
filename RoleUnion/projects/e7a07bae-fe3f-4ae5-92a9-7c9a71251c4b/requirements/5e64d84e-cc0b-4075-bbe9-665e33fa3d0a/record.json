@@ -69,9 +69,8 @@
     }
   ],
   "work": {
-    "id": "405c1795-fb3e-4aca-b178-e6881921c967",
-    "status": "failed",
-    "error": "模型暂时无法完成分析，请重试。"
+    "id": "1640cecf-d661-4bed-be58-e1901cee2f16",
+    "status": "queued"
   },
   "analysis": {
     "id": "3cd71469-dd4d-412c-b850-1fed609688fb",
