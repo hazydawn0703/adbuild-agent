@@ -25,3 +25,5 @@
 ## RoleUnion 规格治理
 
 默认分支的 RoleUnion/specs 是现行规格。先通过 RoleUnion MCP 读取已采纳的 PRD，再发起工程变更。在同一个 PR 中更新规格、设计、任务、实现和测试，填写逐项验收证据。在名为 roleunion 的 PR 检查中运行 node RoleUnion/validate.mjs RoleUnion/changes/<变更 ID>/change.json 和相关项目测试。合并使规格生效，发布证据在 RoleUnion 另行登记。
+
+工程变更在开发期间保存在 `RoleUnion/changes/<PRD ID>/`。验收通过后，在交付 PR 中把完成的 `change.json` 放到 `RoleUnion/changes/archive/<PRD ID>/change.json`，移除在途目录。记录需包含项目 ID、PRD ID、确认版验收标准、现行规格路径、已完成任务和逐项验收证据。已合并的交付可通过独立 PR 原样移动其记录。工作台从默认分支核验归档。

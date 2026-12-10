@@ -27,7 +27,7 @@ jobs:
       - name: Verify changed engineering records
         shell: bash
         run: |
-          git diff --name-only --diff-filter=AM -z HEAD^1 HEAD -- 'RoleUnion/changes/*/change.json' |
+          git diff --name-only --no-renames --diff-filter=AM -z HEAD^1 HEAD -- ':(glob)RoleUnion/changes/*/change.json' ':(glob)RoleUnion/changes/archive/*/change.json' |
             while IFS= read -r -d '' record; do
               node RoleUnion/validate.mjs "$record"
             done
