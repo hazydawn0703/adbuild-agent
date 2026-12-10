@@ -21,3 +21,7 @@
 - 密码、令牌、服务器私有运行配置、构建产物和临时截图不得提交到仓库。
 
 工作台和平台后台的 UI 修改还须遵守 `frontend/AGENTS.md` 和 `frontend/UI_DESIGN.md`。
+
+## RoleUnion 规格治理
+
+默认分支的 RoleUnion/specs 是现行规格。先通过 RoleUnion MCP 读取已采纳的 PRD，再发起工程变更。在同一个 PR 中更新规格、设计、任务、实现和测试，填写逐项验收证据。在名为 roleunion 的 PR 检查中运行 node RoleUnion/validate.mjs RoleUnion/changes/<变更 ID>/change.json 和相关项目测试。合并使规格生效，发布证据在 RoleUnion 另行登记。

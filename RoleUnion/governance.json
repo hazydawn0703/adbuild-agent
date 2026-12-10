@@ -1,0 +1,9 @@
+{
+  "projectId": "7b3067ca-3d08-4cb3-9b90-171a19b928e9",
+  "repositoryId": 1443240294,
+  "transition": "仓库所有者已授权的 RoleUnion 治理接管。基于 main 分支 baseSha 03107102c7bbee2bc2d11bc3a466e13e3f72a600 的 AGENTS.md、README.md 与 docs/robustness-acceptance.md 中已明示内容建立基线。AGENTS.md 正文原样保留，不改动任何既有协作规则；仅新增唯一规格基线 RoleUnion/specs/advertising-execution.md，以 ## 行为 和 ## 验收场景 记录「真实广告写入关闭」与「方案确认仅保存指定版本、不入队、不预占预算」。当前没有活跃 OpenSpec，故 retireOpenSpec=false，不退役任何内容。沿用既有项目 adbuild-agent MCP pilot（7b3067ca-3d08-4cb3-9b90-171a19b928e9），不创建重复项目。本次仅提交接管草稿 PR，不合并、不部署、不发布。",
+  "specs": [
+    "RoleUnion/specs/advertising-execution.md"
+  ],
+  "retiredOpenSpec": false
+}
