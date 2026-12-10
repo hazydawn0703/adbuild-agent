@@ -1,0 +1,31 @@
+{
+  "id": "10a71637-5b62-4834-aa64-5d2291714604",
+  "projectId": "adbuild-preview",
+  "draftId": "10a71637-5b62-4834-aa64-5d2291714604",
+  "versionId": "10a71637-5b62-4834-aa64-5d2291714604",
+  "specs": [
+    "RoleUnion/specs/production-release-evidence.md"
+  ],
+  "scenarios": [
+    {
+      "scenario": "团队查看已合并的交付 PR",
+      "expectedResult": "部署指南明确生产环境、部署 SHA 和成功时间；尚无成功记录时保持未上线。"
+    }
+  ],
+  "design": "以 GitHub Deployment 成功状态及所发布的提交作为可核验凭据。",
+  "tasks": [
+    {
+      "description": "更新部署指南并检查生产部署凭据字段。",
+      "done": true
+    }
+  ],
+  "approvedAcceptance": "文档区分合并与上线，写明部署 SHA、环境和成功时间。",
+  "acceptance": [
+    {
+      "scenario": "团队查看已合并的交付 PR",
+      "expectedResult": "部署指南明确生产环境、部署 SHA 和成功时间；尚无成功记录时保持未上线。",
+      "evidence": "RoleUnion/validate.test.mjs 的生产部署凭据检查。"
+    }
+  ],
+  "approvedAcceptanceEvidence": "roleunion CI 校验记录与指南。"
+}

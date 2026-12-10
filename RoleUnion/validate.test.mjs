@@ -25,3 +25,9 @@ test('不同的合法规格路径通过校验', () => {
 test('重复的规格路径被拒绝', () => {
   assert.throws(() => validateChange(completeChange([execution, execution])), { message: '规格路径重复：' + execution });
 });
+
+test('部署指南记录生产环境、部署提交和成功时间', async () => {
+  const { readFile } = await import('node:fs/promises');
+  const guide = await readFile(new URL('../docs/deployment.md', import.meta.url), 'utf8');
+  for (const field of ['production', 'success', 'created_at', '部署 SHA']) assert.ok(guide.includes(field), field);
+});
