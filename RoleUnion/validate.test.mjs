@@ -25,3 +25,9 @@ test('不同的合法规格路径通过校验', () => {
 test('重复的规格路径被拒绝', () => {
   assert.throws(() => validateChange(completeChange([execution, execution])), { message: '规格路径重复：' + execution });
 });
+
+test('只有空白字符的场景验收证据被拒绝', () => {
+  const change = completeChange([execution]);
+  change.acceptance[0].evidence = ' \t\n';
+  assert.throws(() => validateChange(change), { message: '工程变更需要规格、设计、已完成任务和逐项验收证据。' });
+});
