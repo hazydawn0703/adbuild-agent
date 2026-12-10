@@ -1,0 +1,52 @@
+{
+  "id": "70441450-98ee-4ece-8fd2-2f6672bc6eed",
+  "projectId": "project_6b3ca5c2-bcf0-46c3-a8c3-451061909505",
+  "prdId": "70441450-98ee-4ece-8fd2-2f6672bc6eed",
+  "specs": [
+    "RoleUnion/specs/engineering-verification.md"
+  ],
+  "approvedAcceptance": "同一份合法清单中，两个「保存设置」或「保存设置」与「 保存设置 」都使校验以非零退出，错误包含「保存设置」；「保存设置」与「读取设置」退出码为 0。",
+  "design": "完成结构及证据匹配校验后，逐个对标题执行 trim()，使用当前清单独立的 Set 检查重复。",
+  "tasks": [
+    {
+      "description": "更新规格和校验器",
+      "done": true
+    },
+    {
+      "description": "增加三个命令行验收用例",
+      "done": true
+    }
+  ],
+  "scenarios": [
+    {
+      "scenario": "完全同名",
+      "expectedResult": "退出码非零，错误包含「保存设置」"
+    },
+    {
+      "scenario": "仅首尾空白不同",
+      "expectedResult": "退出码非零，错误包含「保存设置」"
+    },
+    {
+      "scenario": "标题不同",
+      "expectedResult": "退出码为 0"
+    }
+  ],
+  "acceptance": [
+    {
+      "scenario": "完全同名",
+      "expectedResult": "退出码非零，错误包含「保存设置」",
+      "evidence": "RoleUnion/validate.test.mjs · 校验命令：完全同名"
+    },
+    {
+      "scenario": "仅首尾空白不同",
+      "expectedResult": "退出码非零，错误包含「保存设置」",
+      "evidence": "RoleUnion/validate.test.mjs · 校验命令：仅首尾空白不同"
+    },
+    {
+      "scenario": "标题不同",
+      "expectedResult": "退出码为 0",
+      "evidence": "RoleUnion/validate.test.mjs · 校验命令：标题不同"
+    }
+  ],
+  "approvedAcceptanceEvidence": "node --test RoleUnion/validate.test.mjs"
+}
