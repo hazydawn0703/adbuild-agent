@@ -30,6 +30,12 @@ export function validateChange(change) {
       || typeof item.evidence !== 'string' || !item.evidence.trim())) {
     throw new Error('工程变更需要规格、设计、已完成任务和逐项验收证据。');
   }
+  const seenTitles = new Set();
+  for (const { scenario } of change.scenarios) {
+    const title = scenario.trim();
+    if (seenTitles.has(title)) throw new Error('验收场景标题重复：' + title);
+    seenTitles.add(title);
+  }
   const seenPaths = new Set();
   for (const path of change.specs) {
     if (seenPaths.has(path)) throw new Error('规格路径重复：' + path);
