@@ -1,0 +1,33 @@
+name: RoleUnion verification
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
+    paths:
+      - 'RoleUnion/**'
+      - '.github/workflows/roleunion.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  roleunion:
+    name: roleunion
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - name: Run validator regression tests
+        run: node --test RoleUnion/validate.test.mjs
+      - name: Verify changed engineering records
+        shell: bash
+        run: |
+          git diff --name-only --diff-filter=AM -z HEAD^1 HEAD -- 'RoleUnion/changes/*/change.json' |
+            while IFS= read -r -d '' record; do
+              node RoleUnion/validate.mjs "$record"
+            done

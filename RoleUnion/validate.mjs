@@ -30,6 +30,11 @@ export function validateChange(change) {
       || typeof item.evidence !== 'string' || !item.evidence.trim())) {
     throw new Error('工程变更需要规格、设计、已完成任务和逐项验收证据。');
   }
+  const seenPaths = new Set();
+  for (const path of change.specs) {
+    if (seenPaths.has(path)) throw new Error('规格路径重复：' + path);
+    seenPaths.add(path);
+  }
 }
 
 if (process.argv[1] && pathToFileURL(resolve(process.argv[1])).href === import.meta.url) {
