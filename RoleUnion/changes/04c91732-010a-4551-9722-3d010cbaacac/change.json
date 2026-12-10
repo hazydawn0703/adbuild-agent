@@ -1,0 +1,44 @@
+{
+  "id": "04c91732-010a-4551-9722-3d010cbaacac",
+  "projectId": "7b3067ca-3d08-4cb3-9b90-171a19b928e9",
+  "draftId": "ef7ec34e-670a-4d37-9561-036fa2603efc",
+  "versionId": "04c91732-010a-4551-9722-3d010cbaacac",
+  "specs": [
+    "RoleUnion/specs/engineering-verification.md"
+  ],
+  "scenarios": [
+    {
+      "scenario": "已完成的工程变更重复列出同一规格路径",
+      "expectedResult": "校验失败，并提示规格路径重复。"
+    },
+    {
+      "scenario": "已完成的工程变更列出不同的合法规格路径",
+      "expectedResult": "其他字段合法时通过校验。"
+    }
+  ],
+  "approvedAcceptance": "### 同一规格路径可重复出现在工程变更记录中，验收清单的重复项不会被发现。\n\n- 场景：已完成的工程变更重复列出同一规格路径\n  预期结果：校验失败，并提示规格路径重复。\n\n- 场景：已完成的工程变更列出不同的合法规格路径\n  预期结果：其他字段合法时通过校验。",
+  "design": "在现有结构检查通过后，读取当前记录中的变更规格路径数组 paths，比较 new Set(paths).size 与 paths.length。两者相等时继续现有校验流程。两者不等时，按原顺序用 Set 定位首个重复的路径，沿用校验器现有的报错方式返回“规格路径重复：<实际路径>”。使用 node:test 覆盖两个场景，两例都以其余字段合法的已完成记录为基础，仅改变路径列表。",
+  "tasks": [
+    {
+      "description": "更新规格校验器，在结构检查后比较路径数组长度与 Set 大小，并在拒绝记录时报告首个重复路径。",
+      "done": false
+    },
+    {
+      "description": "添加两个 node:test 回归用例。第一例断言重复路径导致校验失败且错误信息指出具体路径，第二例断言两个不同的合法路径通过。将两例纳入现有 CI 测试流程并验证通过。",
+      "done": false
+    }
+  ],
+  "acceptance": [
+    {
+      "scenario": "已完成的工程变更重复列出同一规格路径",
+      "expectedResult": "校验失败，并提示规格路径重复。",
+      "evidence": ""
+    },
+    {
+      "scenario": "已完成的工程变更列出不同的合法规格路径",
+      "expectedResult": "其他字段合法时通过校验。",
+      "evidence": ""
+    }
+  ],
+  "approvedAcceptanceEvidence": ""
+}
